@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic JavaScript</title>
+    <script>
+      let number = [1, 2, 3, 4, 5];
+      let sum = 0;
+      for (var i = 0; i < number.length; i++) {
+        sum += number[i];
+      }
+      document.write(`sum = ${sum}`);
+
+      let sum2 = 0;
+      number.forEach(function (n) {
+        sum2 += n;
+      });
+
+      document.write(`sum = ${sum2}`);
+    </script>
+  </head>
+  <body>
+    <h1></h1>
+    <button>Click here</button>
+  </body>
+</html>

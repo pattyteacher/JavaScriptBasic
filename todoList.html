@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To do list</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector("form").onsubmit = () => {
+          let task = document.querySelector("#task").value;
+
+          let li = document.createElement("li");
+          li.innerHTML = task;
+          document.querySelector("#todoList").append(li);
+
+          //stop from submitting form
+          return false;
+        };
+      });
+    </script>
+  </head>
+  <body>
+    <h1>To do List:</h1>
+    <ul id="todoList"></ul>
+    <form>
+      <input type="text" id="task" />
+      <input type="submit" value="Submit" />
+    </form>
+  </body>
+</html>

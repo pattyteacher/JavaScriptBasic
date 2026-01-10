@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+    //   const options = {
+    //     method: "GET",
+    //     headers: {
+    //       accept: "application/json",
+    //       Authorization:
+    //         "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI1NmMxMmU3ZDhlMjlhZDVkYjY0YjQwM2YyMjEwN2VjNCIsIm5iZiI6MTc2NDg2NzE4MS4yLCJzdWIiOiI2OTMxYmM2ZDgzNzA0YjY5MDQ3NWQ5OGYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.3yhIG6OUA-4rJabWtI4mURZd55uESf4K6R-uKIjVj3M",
+    //     },
+    //   };
+
+      fetch(
+        "https://gist.githubusercontent.com/poudyalanil/ca84582cbeb4fc123a13290a586da925/raw/14a27bd0bcd0cd323b35ad79cf3b493dddf6216b/videos.json",
+        // options
+      )
+        .then((res) => res.json())
+        .then((res) => console.log(res))
+        .catch((err) => console.error(err));
+    </script>
+  </body>
+</html>

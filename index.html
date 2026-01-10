@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Textbox + Button (Vanilla JS)</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+          "Helvetica Neue", Arial;
+        padding: 2rem;
+      }
+      .container {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 0.5rem 0.6rem;
+        font-size: 1rem;
+        margin-bottom: 0.6rem;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 0.5rem 0.9rem;
+        font-size: 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #output {
+        margin-top: 1rem;
+        padding: 0.6rem;
+        border-radius: 6px;
+        background: #f4f4f4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>ตัวอย่าง: textbox + ปุ่ม (JavaScript ปกติ)</h1>
+
+      <label for="inputBox">กรอกข้อความที่นี่</label>
+      <input id="inputBox" type="text" placeholder="พิมพ์อะไรสักอย่าง..." />
+
+      <button id="showBtn" type="button">แสดงค่า</button>
+
+      <div id="output" aria-live="polite">ผลลัพธ์จะแสดงที่นี่</div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var input = document.getElementById("inputBox");
+        var btn = document.getElementById("showBtn");
+        var output = document.getElementById("output");
+
+        function showValue() {
+          var val = input.value;
+          output.textContent =
+            val === "" ? "ยังไม่มีข้อความ" : "ค่าที่กรอก: " + val;
+        }
+
+        btn.addEventListener("click", showValue);
+
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            showValue();
+            e.preventDefault();
+            e.preventDefault();
+            // 👉 หยุดพฤติกรรมดั้งเดิมของ browser ใน event นั้น
+            // เช่น
+
+            // ไม่ให้ลิงก์เปลี่ยนหน้า
+
+            // ไม่ให้ฟอร์ม submit
+
+            // ไม่ให้กด Enter แล้วส่งฟอร์ม
+
+            // ไม่ให้เมาส์เลือกข้อความ
+
+            // ไม่ให้ drag & drop ทำงาน
+          }
+        });
+
+        input.focus();
+      });
+    </script>
+  </body>
+</html>

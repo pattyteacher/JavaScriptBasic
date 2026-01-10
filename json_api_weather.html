@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON API</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch(
+          "api.openweathermap.org/data/2.5/weather?q=Bangkok&appid={088f20fe8a07874e2654a7241ad26abd}",
+          {
+            method: "GET",
+            headers: {
+              "x-rapidapi-host": "weatherbit-v1-mashape.p.rapidapi.com",
+              "x-rapidapi-key":
+                "22cfda7654msh545f70c2a4261cap1ad868jsn666c5c622055",
+            },
+          }
+        )
+          .then((response) => {
+            console.log(response);
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      });
+
+    </script>
+  </head>
+  <body></body>
+</html>

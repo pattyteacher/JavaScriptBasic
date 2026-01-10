@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON API</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        let selectBase;
+        let selectOutput;
+
+        fetch(
+          "http://api.exchangeratesapi.io/v1/latest?access_key=6750a8af1d235b12803723a5dc119a48"
+        )
+          .then((response) => response.json())
+          .then((data) => {
+            /* Basic API
+            console.log(data.rates);
+            //basic
+            const rate = data.rates.THB;
+            document.querySelector(
+              "#result"
+            ).innerHTML = `1 EUR = ${rate} Baht`; */
+
+            let cur = Object.keys(data.rates);
+            console.log(data.rates);
+            addCurrency(cur);
+            document.querySelector("form").onsubmit = () => {
+              selectBase = document.querySelector("#base").value;
+              const rate = data.rates[selectBase];
+              console.log(rate);
+              
+              document.querySelector("#result").innerHTML =
+                `1 EUR = ${rate} ` + selectBase;
+
+              let money = document.querySelector("#money").value;
+              let result = money / rate;
+
+              
+              document.querySelector("#resultConvert").innerHTML =
+                `${money} ${selectBase} = ` + result.toFixed(2) + " EUR";
+
+              return false;
+            };
+          });
+
+        function addCurrency(currencyName) {
+          var selectBase = document.querySelector("#base");
+          //var selectOutput = document.querySelector("#output");
+
+          for (var i = 0; i < currencyName.length; i++) {
+            var cur = currencyName[i];
+            //console.log(currencyName[i]);
+            let optbase = document.createElement("option");
+
+            optbase.text = cur;
+            optbase.value = cur;
+
+            //.append accepts Node objects and DOMStrings while .appendChild accepts only Node objects
+            selectBase.appendChild(optbase);
+          }
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <form action="">
+      <label for="base">เลือกสกุลเงิน</label>
+      <select name="base" id="base"></select>
+      <br>
+      <label for="money">ใส่จำนวนเงินที่ต้องการแปลงเป็นยูโร</label>
+      <input type="text" name="money" id="money"></select>
+      <input type="submit" value="Convert" />
+    </form>
+    <p id="result"></p>
+    <p id="resultConvert"></p>
+  </body>
+</html>

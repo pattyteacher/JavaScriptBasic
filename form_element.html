@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Handlers</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector("form").onsubmit = function () {
+          let name = document.querySelector("#name").value;
+          alert("Hello " + name);
+          return false;
+        };
+
+        let count = 0;
+        function counter() {
+          count++;
+          document.querySelector("h1").innerHTML = count;
+          document.querySelector("h1").style.color = "red";
+        }
+
+        document.querySelector("button").onclick = counter;
+
+        document.querySelector("#btnRed").onclick = function () {
+          document.querySelector("#btnRed").style.backgroundColor = "red";
+        };
+
+        document.querySelector("#btnAdd").onclick = function () {
+          let li = document.createElement("li");
+          li.innerHTML = document.querySelector("#name").value;
+          document.querySelector("#menu").append(li);
+        };
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Hello!</h1>
+    <button>Count</button>
+
+    <button id="btnRed">Red</button>
+    <button>Green</button>
+    <button>Blue</button>
+
+    <form action="">
+      <p>Name :</p>
+      <input type="text" id="name" />
+      <input type="submit" value="Click Me" />
+    </form>
+
+    <ul id="menu"></ul>
+    <button id="btnAdd">Add</button>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON API</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch(
+          "http://api.exchangeratesapi.io/v1/latest?access_key=6750a8af1d235b12803723a5dc119a48"
+        )
+          .then((response) => response.json())
+          .then((data) => {
+            //Basic API
+            console.log(data.rates);
+            //basic
+            const rate = data.rates.THB;
+            document.querySelector(
+              "#result"
+            ).innerHTML = `1 EUR = ${rate} Baht`;
+          });
+      });
+    </script>
+  </head>
+  <body>
+    <p id="result"></p>
+  </body>
+</html>
